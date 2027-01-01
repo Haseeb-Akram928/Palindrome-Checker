@@ -7,7 +7,7 @@ JavaScript without any dependencies.
 ## Features
 
 - Ignores spaces, punctuation and upper or lower case, so "A man, a plan, a canal. Panama" is a palindrome
-- Works with numbers, accented letters and other scripts such as Urdu, Hindi or Russian
+- Works with numbers, accented letters (é and e count as different letters) and other scripts such as Urdu, Hindi or Russian
 - Shows a message when there is nothing to check
 - Works with the Check button or the Enter key
 
