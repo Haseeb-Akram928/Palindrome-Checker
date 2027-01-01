@@ -10,11 +10,7 @@ checkBtn.addEventListener("click", function () {
     return;
   }
 
-  const withoutAlphanumeric = textInputValue
-    .replaceAll(/[^A-Za-z0-9]/g, "")
-    .toLowerCase();
-  const checkPalindrome =
-    withoutAlphanumeric === withoutAlphanumeric.split("").reverse().join("");
+  const checkPalindrome = isPalindrome(textInputValue);
   textInput.value = "";
 
   result.textContent = `${textInputValue} is ${
