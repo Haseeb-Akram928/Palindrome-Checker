@@ -1,8 +1,10 @@
-const checkBtn = document.getElementById("check-btn");
+const checkForm = document.getElementById("check-form");
 const textInput = document.getElementById("text-input");
 const result = document.getElementById("result");
 
-checkBtn.addEventListener("click", function () {
+checkForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+
   const textInputValue = textInput.value.trim();
 
   if (textInputValue === "") {
