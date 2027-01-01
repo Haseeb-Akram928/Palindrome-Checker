@@ -50,6 +50,7 @@ test("supports other scripts", () => {
   assert.strictEqual(isPalindrome("کتاب"), false);
   assert.strictEqual(isPalindrome("नवजीवन"), true); // Hindi, the vowel sign stays on its letter
   assert.strictEqual(isPalindrome("नमस्ते"), false);
+  assert.strictEqual(isPalindrome("काक"), false); // only a palindrome if the vowel sign were dropped
   assert.strictEqual(isPalindrome("А роза упала на лапу Азора"), true); // Russian
   assert.strictEqual(isPalindrome("σάς"), true); // Greek, σ and ς are the same letter
 });
