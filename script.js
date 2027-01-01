@@ -1,8 +1,10 @@
-const checkBtn = document.getElementById("check-btn");
+const checkForm = document.getElementById("check-form");
 const textInput = document.getElementById("text-input");
 const result = document.getElementById("result");
 
-checkBtn.addEventListener("click", function () {
+checkForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+
   const textInputValue = textInput.value.trim();
 
   if (textInputValue === "") {
@@ -10,11 +12,12 @@ checkBtn.addEventListener("click", function () {
     return;
   }
 
-  const withoutAlphanumeric = textInputValue
-    .replaceAll(/[^A-Za-z0-9]/g, "")
-    .toLowerCase();
-  const checkPalindrome =
-    withoutAlphanumeric === withoutAlphanumeric.split("").reverse().join("");
+  if (!hasCharacters(textInputValue)) {
+    result.textContent = "Please enter at least one letter or number";
+    return;
+  }
+
+  const checkPalindrome = isPalindrome(textInputValue);
   textInput.value = "";
 
   result.textContent = `${textInputValue} is ${
