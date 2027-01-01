@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert");
-const { isPalindrome } = require("./palindrome.js");
+const { hasCharacters, isPalindrome } = require("./palindrome.js");
 
 test("recognises palindromes", () => {
   const palindromes = [
@@ -22,4 +22,12 @@ test("rejects text that is not a palindrome", () => {
   for (const text of otherTexts) {
     assert.strictEqual(isPalindrome(text), false, text);
   }
+});
+
+test("does not call text without letters or numbers a palindrome", () => {
+  for (const text of ["!!!", "?", "- -", ""]) {
+    assert.strictEqual(hasCharacters(text), false, text);
+    assert.strictEqual(isPalindrome(text), false, text);
+  }
+  assert.strictEqual(hasCharacters("!a!"), true);
 });

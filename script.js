@@ -10,6 +10,11 @@ checkBtn.addEventListener("click", function () {
     return;
   }
 
+  if (!hasCharacters(textInputValue)) {
+    result.textContent = "Please enter at least one letter or number";
+    return;
+  }
+
   const checkPalindrome = isPalindrome(textInputValue);
   textInput.value = "";
 
