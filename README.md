@@ -4,6 +4,8 @@ My first JavaScript project: a small page that checks if a text is a palindrome,
 which means it reads the same forwards and backwards. It uses plain HTML, CSS and
 JavaScript without any dependencies.
 
+![The checker showing that "A man, a plan, a canal: Panama" is a palindrome](./screenshot.png)
+
 ## Features
 
 - Ignores spaces, punctuation and upper or lower case, so "A man, a plan, a canal. Panama" is a palindrome
