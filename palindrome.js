@@ -1,5 +1,11 @@
+// Keeps the letters and numbers of every language. Marks (\p{M}), such as the
+// vowel signs in Hindi and Urdu, stay attached to their letter, so reversing the
+// list does not move them to another letter. normalize() makes accented letters
+// equal no matter how they were typed, and upper case is used because the Greek
+// letter sigma has two lower case forms.
 function getCharacters(text) {
-  return text.toLowerCase().match(/[a-z0-9]/g) || [];
+  const upperCaseText = text.toUpperCase().normalize("NFC");
+  return upperCaseText.match(/[\p{L}\p{N}]\p{M}*/gu) || [];
 }
 
 function hasCharacters(text) {
